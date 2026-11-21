@@ -33,6 +33,17 @@ The command prints reward and score statistics and saves the evaluation trajecto
 python pddm/scripts/visualize_iteration.py --job_path output/baoding --eval
 ```
 
+On this Ubuntu Wayland desktop, if the viewer reports `GLEW initalization error: Missing GL version`, run it through Xwayland with the system OpenGL libraries preloaded. The `env -u` options also remove GTK paths inherited from the VS Code Snap:
+
+```bash
+env -u WAYLAND_DISPLAY -u GTK_PATH -u GSETTINGS_SCHEMA_DIR -u XDG_DATA_DIRS \
+  XDG_SESSION_TYPE=x11 GDK_BACKEND=x11 \
+  LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libGLEW.so:/usr/lib/x86_64-linux-gnu/libGL.so.1 \
+  python pddm/scripts/visualize_iteration.py --job_path output/baoding --eval
+```
+
+For the ground-truth test rollout, replace the last line's arguments with `--job_path output/baoding_gt --iter_num 0`.
+
 ### Get the outputs
 
 List the saved files and print the final iteration's reward and score mean and standard deviation:
