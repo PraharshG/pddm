@@ -17,6 +17,8 @@ import tensorflow as tf
 import os
 import pickle
 from pddm.utils.helper_funcs import plot_mean_std
+from pddm.utils.plotting import (plot_rewards_vs_datapoints,
+                                 plot_scores_vs_datapoints)
 
 
 class Saver:
@@ -149,5 +151,11 @@ class Saver:
         plot_mean_std(rew[:, 0], rew[:, 1], self.save_dir + '/rewards_perIter')
         plot_mean_std(scores[:, 0], scores[:, 1],
                       self.save_dir + '/scores_perIter')
+        plot_rewards_vs_datapoints(
+            save_data.training_numData, rew,
+            self.save_dir + '/rewards_vs_datapoints.png')
+        plot_scores_vs_datapoints(
+            save_data.training_numData, scores,
+            self.save_dir + '/scores_vs_datapoints.png')
 
         self.iter_num = -7

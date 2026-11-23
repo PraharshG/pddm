@@ -58,15 +58,16 @@ class Loader:
                 self.save_dir + '/training_data/normalization_data_' +
                 str(iter_num) + '.pickle', 'rb'))
 
-        #losses/rewards/scores/sample complexity (from all iterations thus far)
+        # iter_num is the last completed iteration, so include its history entry.
+        # losses/rewards/scores/sample complexity (from all iterations thus far)
         data_iteration.training_losses = np.load(
             self.save_dir +
-            '/losses/list_training_loss.npy').tolist()[:iter_num]
+            '/losses/list_training_loss.npy').tolist()[:iter_num + 1]
         data_iteration.training_numData = np.load(
-            self.save_dir + '/datapoints_per_agg.npy').tolist()[:iter_num]
+            self.save_dir + '/datapoints_per_agg.npy').tolist()[:iter_num + 1]
         data_iteration.rollouts_rewardsPerIter = np.load(
-            self.save_dir + '/rollouts_rewardsPerIter.npy').tolist()[:iter_num]
+            self.save_dir + '/rollouts_rewardsPerIter.npy').tolist()[:iter_num + 1]
         data_iteration.rollouts_scoresPerIter = np.load(
-            self.save_dir + '/rollouts_scoresPerIter.npy').tolist()[:iter_num]
+            self.save_dir + '/rollouts_scoresPerIter.npy').tolist()[:iter_num + 1]
 
         return data_iteration

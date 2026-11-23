@@ -33,17 +33,6 @@ The command prints reward and score statistics and saves the evaluation trajecto
 python pddm/scripts/visualize_iteration.py --job_path output/baoding --eval
 ```
 
-On this Ubuntu Wayland desktop, if the viewer reports `GLEW initalization error: Missing GL version`, run it through Xwayland with the system OpenGL libraries preloaded. The `env -u` options also remove GTK paths inherited from the VS Code Snap:
-
-```bash
-env -u WAYLAND_DISPLAY -u GTK_PATH -u GSETTINGS_SCHEMA_DIR -u XDG_DATA_DIRS \
-  XDG_SESSION_TYPE=x11 GDK_BACKEND=x11 \
-  LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libGLEW.so:/usr/lib/x86_64-linux-gnu/libGL.so.1 \
-  python pddm/scripts/visualize_iteration.py --job_path output/baoding --eval
-```
-
-For the ground-truth test rollout, replace the last line's arguments with `--job_path output/baoding_gt --iter_num 0`.
-
 ### Get the outputs
 
 List the saved files and print the final iteration's reward and score mean and standard deviation:
@@ -58,6 +47,15 @@ The main outputs are `output/baoding/models/model_aggIter199.ckpt*` (checkpoint)
 ## GPU setup and full run
 
 Use a Linux machine with an NVIDIA GPU and driver. This repository's `environment_gpu.yml` pins TensorFlow GPU 1.12.0, which requires CUDA 9 and cuDNN 7 according to the [TensorFlow build compatibility table](https://www.tensorflow.org/install/source#gpu). Install those CUDA libraries and MuJoCo 1.50 first; MuJoCo should be at `~/.mujoco/mjpro150` as described in the repository README. The Conda environment file does not install CUDA or cuDNN.
+
+```bash
+python plot_rewards_vs_datapoints.py --job_path ../../output/baoding
+python plot_scores_vs_datapoints.py --job_path ../../output/baoding
+env -u WAYLAND_DISPLAY -u GTK_PATH -u GSETTINGS_SCHEMA_DIR -u XDG_DATA_DIRS \
+  XDG_SESSION_TYPE=x11 GDK_BACKEND=x11 \
+  LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libGLEW.so:/usr/lib/x86_64-linux-gnu/libGL.so.1 \
+  python visualize_iteration.py --job_path ../../output/baoding --iter_num 37
+```
 
 Create the GPU environment and confirm that TensorFlow can see the GPU:
 
