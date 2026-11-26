@@ -44,18 +44,24 @@ python -c "import numpy as np; p='output/baoding/'; print('reward mean/std:', np
 
 The main outputs are `output/baoding/models/model_aggIter199.ckpt*` (checkpoint), `output/baoding/rewards_perIter.png` and `scores_perIter.png` (training plots), and `output/baoding/rollouts_rewardsPerIter.npy` and `rollouts_scoresPerIter.npy` (per-iteration mean and standard deviation). If the run stops early, use the last completed iteration number in the evaluation command.
 
-## GPU setup and full run
+### Plot and visualize the saved run
 
-Use a Linux machine with an NVIDIA GPU and driver. This repository's `environment_gpu.yml` pins TensorFlow GPU 1.12.0, which requires CUDA 9 and cuDNN 7 according to the [TensorFlow build compatibility table](https://www.tensorflow.org/install/source#gpu). Install those CUDA libraries and MuJoCo 1.50 first; MuJoCo should be at `~/.mujoco/mjpro150` as described in the repository README. The Conda environment file does not install CUDA or cuDNN.
+Run these from the repository root (`/home/praharsh/Documents/RL_in_robotivs/pddm`):
 
 ```bash
-python plot_rewards_vs_datapoints.py --job_path ../../output/baoding
-python plot_scores_vs_datapoints.py --job_path ../../output/baoding
+python pddm/scripts/plot_rewards_vs_datapoints.py --job_path output/baoding
+python pddm/scripts/plot_scores_vs_datapoints.py --job_path output/baoding
 env -u WAYLAND_DISPLAY -u GTK_PATH -u GSETTINGS_SCHEMA_DIR -u XDG_DATA_DIRS \
   XDG_SESSION_TYPE=x11 GDK_BACKEND=x11 \
   LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libGLEW.so:/usr/lib/x86_64-linux-gnu/libGL.so.1 \
-  python visualize_iteration.py --job_path ../../output/baoding --iter_num 37
+  python pddm/scripts/visualize_iteration.py --job_path output/baoding --iter_num 199
 ```
+
+If your shell is already in the inner `pddm/` package directory, use `python scripts/visualize_iteration.py --job_path ../output/baoding --iter_num 199` instead. `--job_path` is resolved relative to the shell's current directory.
+
+## GPU setup and full run
+
+Use a Linux machine with an NVIDIA GPU and driver. This repository's `environment_gpu.yml` pins TensorFlow GPU 1.12.0, which requires CUDA 9 and cuDNN 7 according to the [TensorFlow build compatibility table](https://www.tensorflow.org/install/source#gpu). Install those CUDA libraries and MuJoCo 1.50 first; MuJoCo should be at `~/.mujoco/mjpro150` as described in the repository README. The Conda environment file does not install CUDA or cuDNN.
 
 Create the GPU environment and confirm that TensorFlow can see the GPU:
 
